@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himalayan Environmental Preservation & UN SDGs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent: #4ecdc4;
+            --blue: #2d7dd2;
+            --gold: #f7c948;
+            --red: #ff6b6b;
+            --green: #56c02b;
+            --dark: #0a0a0a;
+            --card: rgba(255,255,255,0.04);
+            --border: rgba(255,255,255,0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+        /* ── PROGRESS BAR ── */
+        #progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4ecdc4, #2d7dd2, #f7c948);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.4s;
+        }
+
+        nav.solid {
+            background: rgba(10,10,10,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .nav-brand {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 100px 50px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 50px;
+            max-width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(78,205,196,0.12);
+            border: 1px solid rgba(78,205,196,0.3);
+            border-radius: 50px;
+            padding: 8px 22px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 36px;
+        }
+
+        .hero-title {
+            font-size: clamp(42px, 7vw, 88px);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 28px;
+        }
+
+        .hero-title .t1 { display: block; color: #fff; }
+        .hero-title .t2 {
+            display: block;
+            background: linear-gradient(135deg, #4ecdc4, #2d7dd2, #f7c948);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-title .t3 {
+            display: block;
+            color: rgba(255,255,255,0.35);
+            font-size: 0.42em;
+            font-weight: 300;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 16px;
+        }
+
+        .hero-sub {
+            font-size: 17px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto 56px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .h-stat-num {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .h-stat-lbl {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-top: 4px;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 36px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 1;
+        }
+
+        .scroll-hint span {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: pulse-line 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-line {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
+        }
+
+        /* ── SECTION HEADER ── */
+        .sec-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 14px;
+        }
+
+        .sec-title {
+            font-size: clamp(32px, 4vw, 54px);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 18px;
+        }
+
+        .sec-title span {
+            background: linear-gradient(135deg, var(--accent), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sec-sub {
+            font-size: 15px;
+            color: rgba(255,255,255,0.4);
+            line-height: 1.7;
+            max-width: 580px;
+            margin-bottom: 60px;
+        }
+
+        /* ── CARDS ── */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            transition: transform 0.3s, border-color 0.3s, background 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(78,205,196,0.25);
+            background: rgba(78,205,196,0.04);
+        }
+
+        /* ── GRID HELPERS ── */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+
+        /* ── SECTION DIVIDER ── */
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+            margin: 0;
+        }
+
+        /* ── INTRO SECTION ── */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .intro-label {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .intro-label::before {
+            content: '';
+            width: 36px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .intro-h {
+            font-size: clamp(28px, 3vw, 42px);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .intro-h span { color: var(--accent); }
+
+        .intro-p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .fact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 32px;
+        }
+
+        .fact-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .fact-card:hover {
+            border-color: rgba(78,205,196,0.2);
+            background: rgba(78,205,196,0.04);
+        }
+
+        .fact-icon { font-size: 26px; margin-bottom: 10px; }
+        .fact-val { font-size: 26px; font-weight: 800; color: var(--accent); }
+        .fact-lbl { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 3px; }
+
+        /* Countries SVG visual */
+        .countries-visual {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .countries-ring {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            margin: 0 auto;
+        }
+
+        .c-center {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(78,205,196,0.2), rgba(45,125,210,0.1));
+            border: 1px solid rgba(78,205,196,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .c-center strong { font-size: 20px; font-weight: 800; color: var(--accent); }
+
+        .c-dot {
+            position: absolute;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 1px solid rgba(78,205,196,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        /* ── FRAMEWORK CARDS ── */
+        .fw-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .fw-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--fw-color, var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .fw-card:hover::after { transform: scaleX(1); }
+
+        .fw-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .fw-num {
+            font-size: 56px;
+            font-weight: 800;
+            color: rgba(255,255,255,0.04);
+            position: absolute;
+            top: 10px; right: 16px;
+            line-height: 1;
+        }
+
+        .fw-icon {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .fw-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .fw-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.65;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(78,205,196,0.1);
+            border: 1px solid rgba(78,205,196,0.2);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 10px;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+            margin-top: 12px;
+            margin-right: 4px;
+        }
+
+        /* ── CHALLENGE DATA CARDS ── */
+        .data-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px 22px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .data-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(78,205,196,0.2);
+        }
+
+        .data-num {
+            font-size: 44px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .data-unit { font-size: 20px; font-weight: 400; opacity: 0.6; }
+        .data-lbl { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 8px; }
+        .data-trend { font-size: 11px; margin-top: 10px; }
+        .up { color: var(--red); }
+        .dn { color: var(--accent); }
+
+        /* ── THREAT CARDS ── */
+        .threat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .threat-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .threat-bar {
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+
+        .threat-emoji { font-size: 36px; margin-bottom: 14px; }
+        .threat-title { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+        .threat-desc { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+
+        .badge {
+            display: inline-block;
+            border-radius: 50px;
+            padding: 3px 10px;
+            font-size: 10px;
+            margin-top: 12px;
+            margin-right: 4px;
+        }
+
+        /* ── SDG GRID ── */
+        .sdg-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin-top: 50px;
+        }
+
+        .sdg-tile {
+            aspect-ratio: 1;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            text-align: center;
+        }
+
+        .sdg-tile:hover {
+            transform: scale(1.08);
+            border-color: rgba(255,255,255,0.2);
+            z-index: 5;
+        }
+
+        .sdg-tile.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .sdg-num { font-size: 28px; font-weight: 800; line-height: 1; }
+        .sdg-name { font-size: 8px; text-transform: uppercase; letter-spacing: 0.3px; margin-top: 3px; opacity: 0.9; }
+
+        /* SDG Detail Panel */
+        .sdg-panel {
+            display: none;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            margin-top: 20px;
+        }
+
+        .sdg-panel.open { display: block; animation: fadeUp 0.35s ease; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Synergy vs Trade-off */
+        .versus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 50px; }
+
+        .vs-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 34px;
+        }
+
+        .vs-title { font-size: 18px; font-weight: 600; margin-bottom: 22px; }
+        .vs-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+        .vs-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+        .vs-text { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+        .vs-text strong { color: rgba(255,255,255,0.9); }
+
+        /* ── CASE STUDY CAROUSEL ── */
+        .carousel-wrap {
+            border-radius: 24px;
+            overflow: hidden;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cs-slide {
+            min-width: 100%;
+            height: 520px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .cs-bg {
+            position: absolute;
+            inset: 0;
+        }
+
+        .cs-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.2) 100%);
+        }
+
+        .cs-content {
+            position: relative;
+            z-index: 1;
+            padding: 56px;
+            max-width: 600px;
+        }
+
+        .cs-tag {
+            display: inline-block;
+            background: rgba(78,205,196,0.15);
+            border: 1px solid rgba(78,205,196,0.3);
+            border-radius: 50px;
+            padding: 5px 16px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .cs-title { font-size: 34px; font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+        .cs-desc { font-size: 14px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 24px; }
+
+        .cs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .cs-chip {
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            padding: 4px 12px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .cs-metrics { display: flex; gap: 28px; margin-top: 22px; }
+        .cs-metric-val { font-size: 22px; font-weight: 700; color: var(--accent); }
+        .cs-metric-lbl { font-size: 10px; color: rgba(255,255,255,0.4); }
+
+        /* Carousel Controls */
+        .c-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .c-btn {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .c-btn:hover {
+            background: rgba(78,205,196,0.15);
+            border-color: var(--accent);
+        }
+
+        .c-dots { display: flex; gap: 8px; }
+
+        .c-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .c-dot.on { width: 22px; border-radius: 3px; background: var(--accent); }
+
+        /* ── STRATEGY CARDS ── */
+        .strat-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 34px;
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 24px;
+            align-items: start;
+            transition: all 0.3s;
+        }
+
+        .strat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(78,205,196,0.2);
+        }
+
+        .strat-icon {
+            width: 72px; height: 72px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            flex-shrink: 0;
+        }
+
+        .strat-title { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+        .strat-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; margin-bottom: 18px; }
+
+        .strat-stats { display: flex; gap: 20px; }
+        .ss-val { font-size: 20px; font-weight: 700; color: var(--accent); }
+        .ss-lbl { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.5px; }
+
+        /* ── PROGRESS RINGS ── */
+        .rings-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .ring-item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+        .ring-wrap {
+            position: relative;
+            width: 110px; height: 110px;
+        }
+
+        .ring-wrap svg {
+            width: 110px; height: 110px;
+            transform: rotate(-90deg);
+        }
+
+        .ring-bg {
+            fill: none;
+            stroke: rgba(255,255,255,0.06);
+            stroke-width: 6;
+        }
+
+        .ring-fill {
+            fill: none;
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-dasharray: 307;
+            stroke-dashoffset: 307;
+            transition: stroke-dashoffset 1.4s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        .ring-text {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .ring-pct { font-size: 20px; font-weight: 700; }
+        .ring-lbl { font-size: 10px; color: rgba(255,255,255,0.4); text-align: center; letter-spacing: 0.3px; }
+
+        /* ── CHART ── */
+        .chart-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px;
+            margin-top: 40px;
+        }
+
+        .chart-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .chart-ttl { font-size: 16px; font-weight: 600; }
+
+        .legend { display: flex; gap: 20px; }
+        .leg-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: rgba(255,255,255,0.5); }
+        .leg-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        #tempChart { width: 100%; height: 260px; display: block; }
+
+        /* ── FUTURE GRID ── */
+        .future-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            transition: all 0.3s;
+        }
+
+        .future-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(78,205,196,0.2);
+            background: rgba(78,205,196,0.03);
+        }
+
+        .future-icon { font-size: 30px; margin-bottom: 14px; }
+        .future-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+        .future-desc { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.65; }
+
+        /* ── CONCLUSION ── */
+        #conclusion {
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 900px;
+        }
+
+        blockquote {
+            font-size: clamp(20px, 2.5vw, 30px);
+            font-weight: 300;
+            font-style: italic;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.5;
+            border-left: 3px solid var(--accent);
+            padding: 24px 32px;
+            margin: 40px 0;
+            text-align: left;
+            background: var(--card);
+            border-radius: 0 16px 16px 0;
+        }
+
+        .rec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 36px 0; text-align: left; }
+
+        .rec-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            display: flex;
+            gap: 14px;
+        }
+
+        .rec-icon {
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background: rgba(78,205,196,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .rec-title { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+        .rec-desc { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: #050505;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            padding: 50px;
+            text-align: center;
+        }
+
+        .footer-brand { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 16px; }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-nav a { color: rgba(255,255,255,0.3); text-decoration: none; font-size: 12px; transition: color 0.3s; }
+        .footer-nav a:hover { color: var(--accent); }
+
+        .footer-copy { font-size: 11px; color: rgba(255,255,255,0.15); }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger */
+        .d1 { transition-delay: 0.1s; }
+        .d2 { transition-delay: 0.2s; }
+        .d3 { transition-delay: 0.3s; }
+        .d4 { transition-delay: 0.4s; }
+        .d5 { transition-delay: 0.5s; }
+        .d6 { transition-delay: 0.6s; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            section { padding: 70px 24px; }
+            nav { padding: 14px 24px; }
+            .grid-2, .intro-grid, .versus-grid, .rec-grid { grid-template-columns: 1fr; }
+            .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .sdg-grid { grid-template-columns: repeat(4, 1fr); }
+            .hero-stats { gap: 30px; }
+            .cs-content { padding: 30px; }
+            .strat-card { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 500px) {
+            .sdg-grid { grid-template-columns: repeat(3, 1fr); }
+            .grid-3, .grid-4 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Canvas Background -->
+<canvas id="hero-canvas"></canvas>
+
+<!-- Navigation -->
+<nav id="navbar">
+    <div class="nav-brand">🏔️ HKH Research</div>
+    <ul class="nav-links">
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#theory">Theory</a></li>
+        <li><a href="#challenges">Challenges</a></li>
+        <li><a href="#sdgs">SDGs</a></li>
+        <li><a href="#cases">Case Studies</a></li>
+        <li><a href="#strategies">Strategies</a></li>
+        <li><a href="#future">Future</a></li>
+    </ul>
+</nav>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<div id="hero">
+    <div class="hero-inner">
+        <div class="hero-badge">📚 PhD Research Chapter — Environmental Science</div>
+
+        <h1 class="hero-title">
+            <span class="t1">Environmental</span>
+            <span class="t2">Preservation</span>
+            <span class="t3">in the Himalayas & UN SDGs</span>
+        </h1>
+
+        <p class="hero-sub">
+            A comprehensive PhD-level analysis of conservation strategies,
+            climate challenges, and Sustainable Development Goal alignment
+            across the Hindu Kush-Himalayan region.
+        </p>
+
+        <div class="hero-stats">
+            <div>
+                <span class="h-stat-num" id="ctr1">0</span>
+                <div class="h-stat-lbl">km Mountain Arc</div>
+            </div>
+            <div>
+                <span class="h-stat-num" id="ctr2">0</span>B
+                <div class="h-stat-lbl">Downstream People</div>
+            </div>
+            <div>
+                <span class="h-stat-num" id="ctr3">0</span>
+                <div class="h-stat-lbl">SDGs Addressed</div>
+            </div>
+            <div>
+                <span class="h-stat-num" id="ctr4">0</span>
+                <div class="h-stat-lbl">Riparian Nations</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-hint">
+        <span>Scroll to explore</span>
+        <div class="scroll-line"></div>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     INTRODUCTION
+══════════════════════════════════════ -->
+<section id="intro">
+    <div class="intro-grid">
+        <div class="reveal">
+            <div class="intro-label">Chapter 1 — Research Context</div>
+            <h2 class="intro-h">The Hindu Kush-Himalayan<br><span>Ecosystem at Risk</span></h2>
+            <p class="intro-p">
+                Spanning eight nations across 3,500 kilometres, the Himalayan arc hosts
+                unprecedented biodiversity, feeds the world's largest river systems, and
+                regulates the climate of an entire continent. Yet this fragile ecosystem
+                faces accelerating threats from climate change and human pressures.
+            </p>
+            <p class="intro-p">
+                This chapter critically examines how environmental preservation strategies
+                in the Himalayas align with the UN's 17 Sustainable Development Goals,
+                offering an integrated framework for mountain sustainability science.
+            </p>
+
+            <div class="fact-grid">
+                <div class="fact-card reveal d1">
+                    <div class="fact-icon">🌡️</div>
+                    <div class="fact-val">+1.5°C</div>
+                    <div class="fact-lbl">Faster warming than global mean</div>
+                </div>
+                <div class="fact-card reveal d2">
+                    <div class="fact-icon">❄️</div>
+                    <div class="fact-val">40%</div>
+                    <div class="fact-lbl">Glacier volume loss by 2100 (RCP 8.5)</div>
+                </div>
+                <div class="fact-card reveal d3">
+                    <div class="fact-icon">🌿</div>
+                    <div class="fact-val">10,000+</div>
+                    <div class="fact-lbl">Plant species endemic to HKH</div>
+                </div>
+                <div class="fact-card reveal d4">
+                    <div class="fact-icon">💧</div>
+                    <div class="fact-val">10</div>
+                    <div class="fact-lbl">Major river systems originating here</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Countries Visual -->
+        <div class="reveal d2">
+            <div class="countries-visual">
+                <h3 style="font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:30px;">8 Riparian Nations</h3>
+                <div class="countries-ring">
+                    <div class="c-center">
+                        <strong>HKH</strong>
+                        Hindu Kush<br>Himalayan<br>Region
+                    </div>
+                    <!-- Dots positioned around center -->
+                    <div class="c-dot" style="top:0;left:50%;transform:translateX(-50%);">🇨🇳<br><small>China</small></div>
+                    <div class="c-dot" style="top:15%;right:0;">🇮🇳<br><small>India</small></div>
+                    <div class="c-dot" style="top:50%;right:-10px;transform:translateY(-50%);">🇳🇵<br><small>Nepal</small></div>
+                    <div class="c-dot" style="bottom:15%;right:0;">🇧🇹<br><small>Bhutan</small></div>
+                    <div class="c-dot" style="bottom:0;left:50%;transform:translateX(-50%);">🇧🇩<br><small>Bangla</small></div>
+                    <div class="c-dot" style="bottom:15%;left:0;">🇲🇲<br><small>Myanmar</small></div>
+                    <div class="c-dot" style="top:50%;left:-10px;transform:translateY(-50%);">🇵🇰<br><small>Pakistan</small></div>
+                    <div class="c-dot" style="top:15%;left:0;">🇦🇫<br><small>Afghan</small></div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px;text-align:left;">
+                    <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:14px;">
+                        <div style="font-size:22px;font-weight:700;color:var(--accent);">3,500 km</div>
+                        <div style="font-size:11px;color:rgba(255,255,255,0.35);">Mountain Arc Length</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:14px;">
+                        <div style="font-size:22px;font-weight:700;color:var(--gold);">1.9 Billion</div>
+                        <div style="font-size:11px;color:rgba(255,255,255,0.35);">Downstream Dependents</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Research Objectives -->
+    <div style="margin-top:80px;">
+        <div class="reveal"><span class="sec-label">Research Design</span>
+        <h2 class="sec-title" style="font-size:36px;">Research <span>Objectives</span></h2></div>
+
+        <div class="grid-4" style="margin-top:36px;">
+            <div class="card reveal d1" style="text-align:center;">
+                <div style="font-size:34px;margin-bottom:14px;">🔍</div>
+                <div style="font-weight:600;margin-bottom:8px;">Examine</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">Environmental degradation trends across the HKH region</div>
+            </div>
+            <div class="card reveal d2" style="text-align:center;">
+                <div style="font-size:34px;margin-bottom:14px;">🗺️</div>
+                <div style="font-weight:600;margin-bottom:8px;">Map</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">SDG intersections with Himalayan environmental challenges</div>
+            </div>
+            <div class="card reveal d3" style="text-align:center;">
+                <div style="font-size:34px;margin-bottom:14px;">⚖️</div>
+                <div style="font-weight:600;margin-bottom:8px;">Evaluate</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">Policy effectiveness and governance mechanisms</div>
+            </div>
+            <div class="card reveal d4" style="text-align:center;">
+                <div style="font-size:34px;margin-bottom:14px;">💡</div>
+                <div style="font-weight:600;margin-bottom:8px;">Propose</div>
+                <div style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">Integrated SDG-aligned conservation framework</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     THEORETICAL FRAMEWORK
+══════════════════════════════════════ -->
+<section id="theory">
+    <div class="reveal">
+        <span class="sec-label">Chapter 2</span>
+        <h2 class="sec-title">Theoretical & <span>Conceptual Framework</span></h2>
+        <p class="sec-sub">Six interconnected theoretical lenses provide the analytical foundation for understanding mountain social-ecological systems.</p>
+    </div>
+
+    <div class="grid-3">
+        <div class="fw-card reveal d1" style="--fw-color:#4ecdc4;">
+            <div class="fw-num">01</div>
+            <div class="fw-icon">🌍</div>
+            <div class="fw-title">Planetary Boundaries</div>
+            <div class="fw-desc">Rockström et al. (2009) and Steffen et al. (2015) define the safe operating space for humanity. Himalayas represent critical boundaries for biosphere integrity and climate regulation.</div>
+            <span class="tag">Rockström 2009</span>
+            <span class="tag">Steffen 2015</span>
+        </div>
+
+        <div class="fw-card reveal d2" style="--fw-color:#f7c948;">
+            <div class="fw-num">02</div>
+            <div class="fw-icon">🔄</div>
+            <div class="fw-title">Social-Ecological Systems</div>
+            <div class="fw-desc">Ostrom's (2009) SES framework provides a general approach for analysing sustainability of natural resource governance in complex Himalayan commons and community systems.</div>
+            <span class="tag">Ostrom 2009</span>
+        </div>
+
+        <div class="fw-card reveal d3" style="--fw-color:#56c02b;">
+            <div class="fw-num">03</div>
+            <div class="fw-icon">🌱</div>
+            <div class="fw-title">Ecosystem Services</div>
+            <div class="fw-desc">The MEA (2005) and IPBES framework characterises provisioning, regulating, cultural, and supporting services that Himalayan ecosystems provide to billions downstream.</div>
+            <span class="tag">MEA 2005</span>
+            <span class="tag">IPBES 2019</span>
+        </div>
+
+        <div class="fw-card reveal d4" style="--fw-color:#764ba2;">
+            <div class="fw-num">04</div>
+            <div class="fw-icon">🔗</div>
+            <div class="fw-title">Coupled Human-Natural Systems</div>
+            <div class="fw-desc">Liu et al. (2007) CHANS framework reveals complex feedbacks between human and natural components across the spatially heterogeneous Himalayan landscape at multiple scales.</div>
+            <span class="tag">Liu et al. 2007</span>
+        </div>
+
+        <div class="fw-card reveal d5" style="--fw-color:#26bde2;">
+            <div class="fw-num">05</div>
+            <div class="fw-icon">💧</div>
+            <div class="fw-title">WEFE Nexus Approach</div>
+            <div class="fw-desc">The Water-Energy-Food-Ecosystem nexus captures the critical interlinkages and trade-offs in Himalayan resource management, development planning and conservation priorities.</div>
+            <span class="tag">Nexus Theory</span>
+        </div>
+
+        <div class="fw-card reveal d6" style="--fw-color:#ff6b6b;">
+            <div class="fw-num">06</div>
+            <div class="fw-icon">⚡</div>
+            <div class="fw-title">Political Ecology</div>
+            <div class="fw-desc">Blaikie & Brookfield's (1987) political ecology examines how power relations, institutional arrangements, and political economy shape environmental outcomes in mountain societies.</div>
+            <span class="tag">Blaikie 1987</span>
+        </div>
+    </div>
+
+    <!-- SDG Interaction Visual -->
+    <div style="margin-top:70px;">
+        <div class="reveal" style="text-align:center;">
+            <span class="sec-label">SDG Interlinkages</span>
+            <h3 class="sec-title" style="font-size:36px;text-align:center;">Nilsson et al. <span>Interaction Framework</span></h3>
+        </div>
+
+        <div class="reveal" style="margin-top:40px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;">
+                <div style="padding:20px;background:rgba(78,205,196,0.05);border-radius:14px;border:1px solid rgba(78,205,196,0.1);">
+                    <div style="font-size:32px;font-weight:800;color:var(--accent);margin-bottom:8px;">+3</div>
+                    <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Indivisible</div>
+                    <div style="font-size:11px;color:rgba(255,255,255,0.4);">One SDG achieving another — inseparable linkage (e.g., SDG 15 → SDG 13)</div>
+                </div>
+                <div style="padding:20px;background:rgba(247,201,72,0.05);border-radius:14px;border:1px solid rgba(247,201,72,0.1);">
+                    <div style="font-size:32px;font-weight:800;color:var(--gold);margin-bottom:8px;">+2</div>
+                    <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Reinforcing</div>
+                    <div style="font-size:11px;color:rgba(255,255,255,0.4);">Progress on one goal aids another — strong positive synergy</div>
+                </div>
+                <div style="padding:20px;background:rgba(255,107,107,0.05);border-radius:14px;border:1px solid rgba(255,107,107,0.1);">
+                    <div style="font-size:32px;font-weight:800;color:var(--red);margin-bottom:8px;">-1</div>
+                    <div style="font-size:13px;font-weight:600;margin-bottom:6px;">Constraining</div>
+                    <div style="font-size:11px;color:rgba(255,255,255,0.4);">Progress on one limits another — trade-off requiring governance (e.g., SDG 7 vs SDG 15)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     ENVIRONMENTAL CHALLENGES
+══════════════════════════════════════ -->
+<section id="challenges">
+    <div class="reveal">
+        <span class="sec-label">Chapter 3</span>
+        <h2 class="sec-title">Environmental <span>Challenges</span></h2>
+        <p class="sec-sub">Six interconnected threat domains define the crisis facing Himalayan ecosystems and the communities that depend on them.</p>
+    </div>
+
+    <!-- Data Cards -->
+    <div class="grid-4">
+        <div class="data-card reveal d1">
+            <div class="data-num" style="color:var(--red);">+1.5<span class="data-unit">°C</span></div>
+            <div class="data-lbl">Above Global Average</div>
+            <div class="data-trend up">▲ Elevation-Dependent Warming</div>
+        </div>
+        <div class="data-card reveal d2">
+            <div class="data-num" style="color:#a8dadc;">40<span class="data-unit">%</span></div>
+            <div class="data-lbl">Glacier Loss by 2100</div>
+            <div class="data-trend up">▲ RCP 8.5 Scenario</div>
+        </div>
+        <div class="data-card reveal d3">
+            <div class="data-num" style="color:var(--gold);">600<span class="data-unit">+</span></div>
+            <div class="data-lbl">GLOF-Risk Lakes</div>
+            <div class="data-trend up">▲ 47% Increase Since 1990</div>
+        </div>
+        <div class="data-card reveal d4">
+            <div class="data-num" style="color:var(--green);">25<span class="data-unit">%</span></div>
+            <div class="data-lbl">Forest Cover Decline</div>
+            <div class="data-trend up">▲ Last Three Decades</div>
+        </div>
+    </div>
+
+    <!-- Threat Cards -->
+    <div class="grid-3" style="margin-top:30px;">
+        <div class="threat-card reveal d1">
+            <div class="threat-bar" style="background:linear-gradient(90deg,#ff6b6b,#ff9f43);"></div>
+            <div class="threat-emoji">🌡️</div>
+            <div class="threat-title">Climate Change & Glacial Dynamics</div>
+            <div class="threat-desc">Accelerated glacial retreat, GLOF risks, changing monsoon patterns, permafrost degradation, and elevation-dependent warming amplification across the HKH.</div>
+            <span class="badge" style="background:rgba(255,107,107,0.1);color:var(--red);border:1px solid rgba(255,107,107,0.2);">Critical Risk</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);">SDG 13</span>
+        </div>
+
+        <div class="threat-card reveal d2">
+            <div class="threat-bar" style="background:linear-gradient(90deg,#56c02b,#4ecdc4);"></div>
+            <div class="threat-emoji">🐾</div>
+            <div class="threat-title">Biodiversity Loss & Habitat Degradation</div>
+            <div class="threat-desc">Species range shifts, habitat fragmentation, invasive species proliferation, human-wildlife conflict, and threats to endemic flora and fauna including snow leopards.</div>
+            <span class="badge" style="background:rgba(78,205,196,0.1);color:var(--accent);border:1px solid rgba(78,205,196,0.2);">High Risk</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);">SDG 15</span>
+        </div>
+
+        <div class="threat-card reveal d3">
+            <div class="threat-bar" style="background:linear-gradient(90deg,#f7c948,#ff9f43);"></div>
+            <div class="threat-emoji">🏗️</div>
+            <div class="threat-title">Land Use & Land Cover Change</div>
+            <div class="threat-desc">Agricultural expansion, urban sprawl in Himalayan valleys, road construction disrupting connectivity, mining activities, and shifting cultivation dynamics.</div>
+            <span class="badge" style="background:rgba(247,201,72,0.1);color:var(--gold);border:1px solid rgba(247,201,72,0.2);">Moderate-High</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);">SDG 11</span>
+        </div>
+
+        <div class="threat-card reveal d4">
+            <div class="threat-bar" style="background:linear-gradient(90deg,#2d7dd2,#a8edea);"></div>
+            <div class="threat-emoji">💧</div>
+            <div class="threat-title">Water Resource Degradation</div>
+            <div class="threat-desc">River pollution, hydrological regime changes, groundwater depletion, spring drying phenomena, wetland loss, and altered fluvial geomorphology across river basins.</div>
+            <span class="badge" style="background:rgba(45,125,210,0.1);color:var(--blue);border:1px solid rgba(45,125,210,0.2);">Critical</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);">SDG 6</span>
+        </div>
+
+        <div class="threat-card reveal d5">
+            <div class="threat-bar" style="background:linear-gradient(90deg,#764ba2,#667eea);"></div>
+            <div class="threat-emoji">⛰️</div>
+            <div class="threat-title">Natural Hazards & Disaster Risk</div>
+            <div class="threat-desc">Landslides, flash floods, GLOFs, seismicity, and cascading compound hazards amplified by climate change. Kedarnath 2013 and Chamoli 2021 as catastrophic examples.</div>
+            <span class="badge" style="background:rgba(118,75,162,0.1);color:#764ba2;border:1px solid rgba(118,75,162,0.2);">High Risk</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);">SDG 11</span>
+        </div>
+
+        <div class="threat-card reveal d6">
+            <div class="threat-bar" style="background:linear-gradient(90deg,#636e72,#b2bec3);"></div>
+            <div class="threat-emoji">🏭</div>
+            <div class="threat-title">Pollution & Waste Management</div>
+            <div class="threat-desc">Black carbon deposition accelerating glacial melt, atmospheric brown clouds, microplastics detected on Everest, and solid waste crisis in tourist-heavy corridors.</div>
+            <span class="badge" style="background:rgba(99,110,114,0.1);color:#b2bec3;border:1px solid rgba(99,110,114,0.2);">Emerging</span>
+            <span class="badge" style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);">SDG 3</span>
+        </div>
+    </div>
+
+    <!-- Temperature Chart -->
+    <div class="chart-box reveal" style="margin-top:50px;">
+        <div class="chart-hdr">
+            <div class="chart-ttl">Himalayan Temperature Anomaly Projection (1950–2100)</div>
+            <div class="legend">
+                <div class="leg-item"><div class="leg-dot" style="background:#ff6b6b;"></div>Observed</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#f7c948;"></div>RCP 4.5</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#ff9f43;"></div>RCP 8.5</div>
+            </div>
+        </div>
+        <canvas id="tempChart"></canvas>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     SDG ALIGNMENT
+══════════════════════════════════════ -->
+<section id="sdgs">
+    <div class="reveal">
+        <span class="sec-label">Chapter 4 — 5</span>
+        <h2 class="sec-title">SDG <span>Alignment Analysis</span></h2>
+        <p class="sec-sub">Click each SDG to explore specific targets, regional context, and Himalayan conservation linkages.</p>
+    </div>
+
+    <!-- SDG Grid -->
+    <div class="sdg-grid" id="sdgGrid"></div>
+
+    <!-- Detail Panel -->
+    <div class="sdg-panel" id="sdgPanel"></div>
+
+    <!-- Synergies vs Trade-offs -->
+    <div class="versus-grid reveal" style="margin-top:60px;">
+        <div class="vs-card">
+            <div class="vs-title" style="color:var(--accent);">✅ Key Synergies</div>
+            <div class="vs-item">
+                <div class="vs-dot" style="background:var(--accent);"></div>
+                <div class="vs-text"><strong>Forest conservation</strong> simultaneously delivers SDGs 6, 13, 15 — water regulation, carbon sequestration, and biodiversity protection in one intervention.</div>
+            </div>
+            <div class="vs-item">
+                <div class="vs-dot" style="background:var(--accent);"></div>
+                <div class="vs-text"><strong>Clean energy transition</strong> reduces poverty (SDG 1) and emissions (SDG 13) with direct health co-benefits (SDG 3) from reduced biomass burning.</div>
+            </div>
+            <div class="vs-item">
+                <div class="vs-dot" style="background:var(--accent);"></div>
+                <div class="vs-text"><strong>Ecotourism</strong> links SDGs 1, 8, 12, and 15 — generating income, economic growth, sustainable consumption, and biodiversity funding simultaneously.</div>
+            </div>
+            <div class="vs-item">
+                <div class="vs-dot" style="background:var(--accent);"></div>
+                <div class="vs-text"><strong>Community-based conservation</strong> simultaneously addresses SDGs 1, 2, 5, and 15 while strengthening governance institutions (SDG 16).</div>
+            </div>
+        </div>
+
+        <div class="vs-card">
+            <div class="vs-title" style="color:var(--red);">⚠️ Critical Trade-offs</div>
+            <div class="vs-item">
+                <div class="vs-dot" style="background:var(--red);"></div>
+                <div class="vs-text"><strong>Hydropower (SDG 7)</strong> vs. river ecosystem integrity (SDG 14, 15) — unresolved tension involving 400+ dams planned across HKH rivers.</div>
+            </div>
+            <div class="vs-item">
+                <div class="vs-dot" style="background:var(--red);"></div>
+                <div class="vs-text"><strong>Road construction (SDG 9)</strong> vs. slope stability and habitat connectivity (SDG 15) — linear infrastructure driving landslides and forest fragmentation.</div>
+            </div>
+            <div class="vs-item">
+                <div class="vs-dot" style="background:var(--red);"></div>
+                <div class="vs-text"><strong>Tourism growth (SDG 8)</strong> vs. waste generation and cultural erosion — Everest basecamp alone generates 50 tonnes of waste per season.</div>
+            </div>
+            <div class="vs-item">
+                <div class="vs-dot" style="background:var(--red);"></div>
+                <div class="vs-text"><strong>Conservation restrictions</strong> vs. livelihood rights of indigenous peoples and local communities — equity and justice dimension requiring rights-based approaches.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     CASE STUDIES
+══════════════════════════════════════ -->
+<section id="cases">
+    <div class="reveal">
+        <span class="sec-label">Chapter 6</span>
+        <h2 class="sec-title">Case <span>Studies</span></h2>
+        <p class="sec-sub">Six in-depth cases illustrating diversity of conservation approaches and SDG outcomes across the Himalayan arc.</p>
+    </div>
+
+    <div class="carousel-wrap reveal">
+        <div class="carousel-track" id="cTrack">
+
+            <!-- Case 1 -->
+            <div class="cs-slide">
+                <div class="cs-bg" style="background:linear-gradient(135deg,#0f4c3a,#1a6b5a,#2d8a70);"></div>
+                <div class="cs-overlay"></div>
+                <div class="cs-content">
+                    <div class="cs-tag">🇧🇹 Case 1 — Bhutan</div>
+                    <h2 class="cs-title">Gross National Happiness & Environmental Conservation</h2>
+                    <p class="cs-desc">Bhutan's constitutional mandate for 60% forest cover, carbon-negative status, and integration of Buddhist philosophy with environmental governance. A unique model of mountain sustainability that integrates wellbeing, ecology, and culture.</p>
+                    <div class="cs-chips">
+                        <span class="cs-chip">SDG 13 Climate</span>
+                        <span class="cs-chip">SDG 15 Ecosystems</span>
+                        <span class="cs-chip">SDG 1 No Poverty</span>
+                        <span class="cs-chip">SDG 17 Partnerships</span>
+                    </div>
+                    <div class="cs-metrics">
+                        <div><div class="cs-metric-val">72%</div><div class="cs-metric-lbl">Forest Cover</div></div>
+                        <div><div class="cs-metric-val">Carbon−</div><div class="cs-metric-lbl">Negative Nation</div></div>
+                        <div><div class="cs-metric-val">60%</div><div class="cs-metric-lbl">Protected Areas</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 2 -->
+            <div class="cs-slide">
+                <div class="cs-bg" style="background:linear-gradient(135deg,#1a3a4a,#2d5f7d,#1e4d6b);"></div>
+                <div class="cs-overlay"></div>
+                <div class="cs-content">
+                    <div class="cs-tag">🇳🇵 Case 2 — Nepal</div>
+                    <h2 class="cs-title">Community Forestry Program</h2>
+                    <p class="cs-desc">Nepal's community forestry program covering 2.3 million hectares demonstrates how decentralised governance can reverse deforestation, improve livelihoods, and contribute to climate mitigation — a globally recognised model.</p>
+                    <div class="cs-chips">
+                        <span class="cs-chip">SDG 1 No Poverty</span>
+                        <span class="cs-chip">SDG 2 Food Security</span>
+                        <span class="cs-chip">SDG 13 Climate</span>
+                        <span class="cs-chip">SDG 15 Land</span>
+                    </div>
+                    <div class="cs-metrics">
+                        <div><div class="cs-metric-val">2.3M ha</div><div class="cs-metric-lbl">Under Management</div></div>
+                        <div><div class="cs-metric-val">22,000+</div><div class="cs-metric-lbl">Forest User Groups</div></div>
+                        <div><div class="cs-metric-val">40%</div><div class="cs-metric-lbl">Forest Recovery</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 3 -->
+            <div class="cs-slide">
+                <div class="cs-bg" style="background:linear-gradient(135deg,#2d4a1e,#4a7a2d,#3d6b22);"></div>
+                <div class="cs-overlay"></div>
+                <div class="cs-content">
+                    <div class="cs-tag">🇮🇳 Case 3 — Sikkim, India</div>
+                    <h2 class="cs-title">India's First Fully Organic State</h2>
+                    <p class="cs-desc">Sikkim's Organic Mission transformed 76,000 hectares to certified organic farming, winning the UN Future Policy Gold Award. Demonstrates the nexus between food security, health, sustainable consumption, and biodiversity at mountain scale.</p>
+                    <div class="cs-chips">
+                        <span class="cs-chip">SDG 2 Zero Hunger</span>
+                        <span class="cs-chip">SDG 3 Good Health</span>
+                        <span class="cs-chip">SDG 12 Consumption</span>
+                        <span class="cs-chip">SDG 15 Biodiversity</span>
+                    </div>
+                    <div class="cs-metrics">
+                        <div><div class="cs-metric-val">76K ha</div><div class="cs-metric-lbl">Organic Land</div></div>
+                        <div><div class="cs-metric-val">🏆 UN</div><div class="cs-metric-lbl">Gold Award 2018</div></div>
+                        <div><div class="cs-metric-val">66K+</div><div class="cs-metric-lbl">Certified Farmers</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 4 -->
+            <div class="cs-slide">
+                <div class="cs-bg" style="background:linear-gradient(135deg,#1a1a3e,#2d2d7a,#1e3a6e);"></div>
+                <div class="cs-overlay"></div>
+                <div class="cs-content">
+                    <div class="cs-tag">🌏 Case 4 — Transboundary</div>
+                    <h2 class="cs-title">Kangchenjunga Landscape Conservation</h2>
+                    <p class="cs-desc">The Kangchenjunga Landscape spanning India, Nepal, and China is a pioneering transboundary initiative. ICIMOD-facilitated cooperation established joint monitoring, community participation, and benefit-sharing for 25,000 km² of critical habitat.</p>
+                    <div class="cs-chips">
+                        <span class="cs-chip">SDG 15 Life on Land</span>
+                        <span class="cs-chip">SDG 17 Partnerships</span>
+                        <span class="cs-chip">SDG 13 Climate</span>
+                    </div>
+                    <div class="cs-metrics">
+                        <div><div class="cs-metric-val">25K km²</div><div class="cs-metric-lbl">Protected Area</div></div>
+                        <div><div class="cs-metric-val">3</div><div class="cs-metric-lbl">Nations Cooperating</div></div>
+                        <div><div class="cs-metric-val">8500+</div><div class="cs-metric-lbl">Species Protected</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 5 -->
+            <div class="cs-slide">
+                <div class="cs-bg" style="background:linear-gradient(135deg,#0a1a2e,#0f3460,#16213e);"></div>
+                <div class="cs-overlay"></div>
+                <div class="cs-content">
+                    <div class="cs-tag">⛰️ Case 5 — Disaster Risk</div>
+                    <h2 class="cs-title">GLOF Risk Reduction in the Himalayas</h2>
+                    <p class="cs-desc">Glacial Lake Outburst Floods represent catastrophic climate hazards. From Tsho Rolpa (Nepal) to Kedarnath (India 2013), these events reveal urgent need for early warning systems and community-based disaster risk reduction strategies.</p>
+                    <div class="cs-chips">
+                        <span class="cs-chip">SDG 11 Resilient Cities</span>
+                        <span class="cs-chip">SDG 13 Climate Action</span>
+                        <span class="cs-chip">SDG 1 No Poverty</span>
+                    </div>
+                    <div class="cs-metrics">
+                        <div><div class="cs-metric-val">600+</div><div class="cs-metric-lbl">GLOF-Risk Lakes</div></div>
+                        <div><div class="cs-metric-val">47%</div><div class="cs-metric-lbl">Lake Increase 1990→2020</div></div>
+                        <div><div class="cs-metric-val">5000+</div><div class="cs-metric-lbl">Deaths from GLOFs</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Case 6 -->
+            <div class="cs-slide">
+                <div class="cs-bg" style="background:linear-gradient(135deg,#1a0a0a,#3d1515,#2d0f0f);"></div>
+                <div class="cs-overlay"></div>
+                <div class="cs-content">
+                    <div class="cs-tag">🌫️ Case 6 — Pollution</div>
+                    <h2 class="cs-title">Black Carbon & Himalayan Air Quality</h2>
+                    <p class="cs-desc">Black carbon deposition from South Asian brown clouds accelerates glacial melt at rates comparable to GHG forcing. Improved cookstoves, brick kiln retrofitting, and emission regulations offer triple co-benefits for health, climate, and cryosphere.</p>
+                    <div class="cs-chips">
+                        <span class="cs-chip">SDG 3 Good Health</span>
+                        <span class="cs-chip">SDG 7 Clean Energy</span>
+                        <span class="cs-chip">SDG 13 Climate Action</span>
+                    </div>
+                    <div class="cs-metrics">
+                        <div><div class="cs-metric-val">30%</div><div class="cs-metric-lbl">Extra Glacial Melt</div></div>
+                        <div><div class="cs-metric-val">7M</div><div class="cs-metric-lbl">Deaths/yr Linked</div></div>
+                        <div><div class="cs-metric-val">80%</div><div class="cs-metric-lbl">Reducible via Policy</div></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="c-controls reveal">
+        <button class="c-btn" id="cPrev">←</button>
+        <div class="c-dots" id="cDots"></div>
+        <button class="c-btn" id="cNext">→</button>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     STRATEGIES
+══════════════════════════════════════ -->
+<section id="strategies">
+    <div class="reveal">
+        <span class="sec-label">Chapter 5 — 8</span>
+        <h2 class="sec-title">Conservation <span>Strategies</span></h2>
+        <p class="sec-sub">Seven integrated conservation pathways aligned with specific SDG targets and validated by evidence from across the Himalayan arc.</p>
+    </div>
+
+    <!-- Progress Rings -->
+    <div class="rings-row reveal">
+        <div class="ring-item">
+            <div class="ring-wrap">
+                <svg viewBox="0 0 110 110"><circle class="ring-bg" cx="55" cy="55" r="49"/><circle class="ring-fill" cx="55" cy="55" r="49" stroke="#4ecdc4" data-pct="78"/></svg>
+                <div class="ring-text"><div class="ring-pct" style="color:var(--accent);">78%</div></div>
+            </div>
+            <div class="ring-lbl">Protected Area<br>Coverage Goal</div>
+        </div>
+        <div class="ring-item">
+            <div class="ring-wrap">
+                <svg viewBox="0 0 110 110"><circle class="ring-bg" cx="55" cy="55" r="49"/><circle class="ring-fill" cx="55" cy="55" r="49" stroke="#f7c948" data-pct="60"/></svg>
+                <div class="ring-text"><div class="ring-pct" style="color:var(--gold);">60%</div></div>
+            </div>
+            <div class="ring-lbl">Renewable Energy<br>Penetration</div>
+        </div>
+        <div class="ring-item">
+            <div class="ring-wrap">
+                <svg viewBox="0 0 110 110"><circle class="ring-bg" cx="55" cy="55" r="49"/><circle class="ring-fill" cx="55" cy="55" r="49" stroke="#ff6b6b" data-pct="42"/></svg>
+                <div class="ring-text"><div class="ring-pct" style="color:var(--red);">42%</div></div>
+            </div>
+            <div class="ring-lbl">SDG 15.4<br>Target Progress</div>
+        </div>
+        <div class="ring-item">
+            <div class="ring-wrap">
+                <svg viewBox="0 0 110 110"><circle class="ring-bg" cx="55" cy="55" r="49"/><circle class="ring-fill" cx="55" cy="55" r="49" stroke="#a8dadc" data-pct="65"/></svg>
+                <div class="ring-text"><div class="ring-pct" style="color:#a8dadc;">65%</div></div>
+            </div>
+            <div class="ring-lbl">Watershed Mgmt<br>Programs Active</div>
+        </div>
+        <div class="ring-item">
+            <div class="ring-wrap">
+                <svg viewBox="0 0 110 110"><circle class="ring-bg" cx="55" cy="55" r="49"/><circle class="ring-fill" cx="55" cy="55" r="49" stroke="#764ba2" data-pct="35"/></svg>
+                <div class="ring-text"><div class="ring-pct" style="color:#764ba2;">35%</div></div>
+            </div>
+            <div class="ring-lbl">REDD+ Project<br>Coverage</div>
+        </div>
+    </div>
+
+    <div class="grid-2">
+        <div class="strat-card reveal d1">
+            <div class="strat-icon" style="background:rgba(78,205,196,0.1);">🌲</div>
+            <div>
+                <div class="strat-title">Protected Area Management</div>
+                <div class="strat-desc">Enhancing coverage, connectivity, and management effectiveness of protected areas through transboundary corridors, METT assessments, and the Kunming-Montreal 30x30 target framework.</div>
+                <div class="strat-stats">
+                    <div><div class="ss-val">24%</div><div class="ss-lbl">Current HKH Coverage</div></div>
+                    <div><div class="ss-val">30%</div><div class="ss-lbl">2030 Target</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="strat-card reveal d2">
+            <div class="strat-icon" style="background:rgba(45,125,210,0.1);">💧</div>
+            <div>
+                <div class="strat-title">Integrated Watershed Management</div>
+                <div class="strat-desc">Spring revival initiatives (Dhara Vikas, Sikkim), payment for ecosystem services, upstream-downstream benefit sharing, and participatory water governance in transboundary basins.</div>
+                <div class="strat-stats">
+                    <div><div class="ss-val">1.9B</div><div class="ss-lbl">Downstream People</div></div>
+                    <div><div class="ss-val">10</div><div class="ss-lbl">Major Rivers</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="strat-card reveal d3">
+            <div class="strat-icon" style="background:rgba(255,107,107,0.1);">🌡️</div>
+            <div>
+                <div class="strat-title">Ecosystem-Based Adaptation (EbA)</div>
+                <div class="strat-desc">NAPAs, community-based adaptation, REDD+ forest carbon projects, climate-resilient mountain agriculture, agroforestry systems, and nature-based solutions for disaster risk.</div>
+                <div class="strat-stats">
+                    <div><div class="ss-val">8</div><div class="ss-lbl">NAPAs Submitted</div></div>
+                    <div><div class="ss-val">$Bn</div><div class="ss-lbl">Finance Gap</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="strat-card reveal d4">
+            <div class="strat-icon" style="background:rgba(247,201,72,0.1);">☀️</div>
+            <div>
+                <div class="strat-title">Clean Energy Transition</div>
+                <div class="strat-desc">Small and micro-hydropower, solar energy for high-altitude communities, improved cookstoves reducing black carbon, and rigorous environmental impact assessment for large dams.</div>
+                <div class="strat-stats">
+                    <div><div class="ss-val">500GW</div><div class="ss-lbl">Hydro Potential</div></div>
+                    <div><div class="ss-val">30%</div><div class="ss-lbl">BC Reduction Possible</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     FUTURE RESEARCH
+══════════════════════════════════════ -->
+<section id="future">
+    <div class="reveal">
+        <span class="sec-label">Chapter 9</span>
+        <h2 class="sec-title">Future <span>Research Directions</span></h2>
+        <p class="sec-sub">Nine priority research areas for advancing mountain sustainability science in alignment with SDGs beyond 2030.</p>
+    </div>
+
+    <div class="grid-3">
+        <div class="future-card reveal d1">
+            <div class="future-icon">🔬</div>
+            <div class="future-title">Integrated SDG Modeling</div>
+            <div class="future-desc">Coupled models for simulating SDG interaction dynamics in mountain social-ecological systems under multiple climate change scenarios (SSP1–5).</div>
+        </div>
+        <div class="future-card reveal d2">
+            <div class="future-icon">📡</div>
+            <div class="future-title">Earth Observation Advances</div>
+            <div class="future-desc">High-resolution Sentinel and NISAR satellite data for glacial dynamics, land cover change, and biodiversity assessment in remote mountain terrain.</div>
+        </div>
+        <div class="future-card reveal d3">
+            <div class="future-icon">🧬</div>
+            <div class="future-title">eDNA Biodiversity Surveys</div>
+            <div class="future-desc">Environmental DNA approaches for comprehensive biodiversity assessment across high-altitude, inaccessible Himalayan aquatic and terrestrial ecosystems.</div>
+        </div>
+        <div class="future-card reveal d4">
+            <div class="future-icon">🤖</div>
+            <div class="future-title">AI & Machine Learning</div>
+            <div class="future-desc">Deep learning for GLOF early warning, ecosystem monitoring, wildlife camera trap analysis, and climate attribution in complex terrain.</div>
+        </div>
+        <div class="future-card reveal d5">
+            <div class="future-icon">🌊</div>
+            <div class="future-title">Downstream Impact Assessment</div>
+            <div class="future-desc">Long-term socio-economic impact studies on 1.9 billion people downstream as glacier retreat alters seasonal water availability and flood patterns.</div>
+        </div>
+        <div class="future-card reveal d6">
+            <div class="future-icon">♻️</div>
+            <div class="future-title">Microplastic Pathways</div>
+            <div class="future-desc">Tracing contamination pathways of microplastics from populated valleys to pristine high-altitude glacial and lacustrine Himalayan environments.</div>
+        </div>
+        <div class="future-card reveal d1">
+            <div class="future-icon">🌿</div>
+            <div class="future-title">Tipping Point Research</div>
+            <div class="future-desc">Identifying ecological tipping points and cascading risks within Himalayan ecosystems approaching critical thresholds under warming scenarios.</div>
+        </div>
+        <div class="future-card reveal d2">
+            <div class="future-icon">👥</div>
+            <div class="future-title">Biocultural Diversity</div>
+            <div class="future-desc">Documenting interdependence of linguistic-cultural diversity and biological diversity as a critical source of mountain resilience and indigenous adaptation.</div>
+        </div>
+        <div class="future-card reveal d3">
+            <div class="future-icon">🔗</div>
+            <div class="future-title">Transboundary Governance</div>
+            <div class="future-desc">Comparative effectiveness analysis of transboundary conservation governance in the geopolitically complex, multi-nation Himalayan region.</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     CONCLUSION
+══════════════════════════════════════ -->
+<section id="conclusion">
+    <div class="reveal">
+        <span class="sec-label">Chapter 10</span>
+        <h2 class="sec-title">Toward a <span>Sustainable</span> Himalayan Future</h2>
+    </div>
+
+    <blockquote class="reveal">
+        The Himalayas are not merely mountains — they are the water towers, carbon sinks,
+        and biodiversity arks upon which the futures of billions depend.
+        Their preservation is not optional; it is existential.
+    </blockquote>
+
+    <div class="rec-grid reveal">
+        <div class="rec-item">
+            <div class="rec-icon">🏛️</div>
+            <div>
+                <div class="rec-title">National Level</div>
+                <div class="rec-desc">Formulate dedicated mountain policies with SDG targets; mainstream environmental preservation in national development plans; strengthen EIA processes.</div>
+            </div>
+        </div>
+        <div class="rec-item">
+            <div class="rec-icon">🌐</div>
+            <div>
+                <div class="rec-title">Regional / Transboundary</div>
+                <div class="rec-desc">Strengthen ICIMOD's mandate; establish transboundary data-sharing protocols; create joint monitoring systems and regional climate adaptation financing.</div>
+            </div>
+        </div>
+        <div class="rec-item">
+            <div class="rec-icon">🏘️</div>
+            <div>
+                <div class="rec-title">Community Level</div>
+                <div class="rec-desc">Scale up community-based natural resource management; integrate indigenous knowledge into adaptation planning; ensure equitable benefit-sharing from ecosystem services.</div>
+            </div>
+        </div>
+        <div class="rec-item">
+            <div class="rec-icon">🌍</div>
+            <div>
+                <div class="rec-title">Global Level</div>
+                <div class="rec-desc">Recognise mountains as distinct post-2030 priority; scale mountain-specific climate finance; include mountain indicators in global SDG monitoring frameworks.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SDG Achievement Bar -->
+    <div class="reveal" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px;margin-top:20px;text-align:left;">
+        <h3 style="font-size:16px;font-weight:600;margin-bottom:24px;text-align:center;">Estimated SDG Co-Benefits from Integrated Himalayan Conservation</h3>
+        <div id="benefitBars"></div>
+    </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+    <div class="footer-brand">🏔️ Himalayan Environmental Preservation</div>
+    <div class="footer-nav">
+        <a href="#intro">Introduction</a>
+        <a href="#theory">Theory</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#sdgs">SDGs</a>
+        <a href="#cases">Case Studies</a>
+        <a href="#strategies">Strategies</a>
+        <a href="#future">Future Research</a>
+        <a href="#conclusion">Conclusion</a>
+    </div>
+    <div class="footer-copy">
+        PhD Research Chapter • Environmental Preservation in the Himalayas in Alignment with UN SDGs<br>
+        References: Nature · Science · Global Environmental Change · Conservation Biology · 100+ High-Impact Journals
+    </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+// ── CANVAS BACKGROUND ──────────────────────────────────────
+(function() {
+    var canvas = document.getElementById('hero-canvas');
+    var ctx = canvas.getContext('2d');
+    var W, H, particles = [];
+
+    function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    function Particle() {
+        this.x = Math.random() * W;
+        this.y = Math.random() * H;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.r = Math.random() * 1.8 + 0.4;
+        this.op = Math.random() * 0.4 + 0.1;
+    }
+
+    for (var i = 0; i < 100; i++) particles.push(new Particle());
+
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(function(p) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > W) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(78,205,196,' + p.op + ')';
+            ctx.fill();
+        });
+        for (var i = 0; i < particles.length; i++) {
+            for (var j = i + 1; j < particles.length; j++) {
+                var dx = particles[i].x - particles[j].x;
+                var dy = particles[i].y - particles[j].y;
+                var d = Math.sqrt(dx*dx + dy*dy);
+                if (d < 110) {
+                    ctx.beginPath();
+                    ctx.strokeStyle = 'rgba(78,205,196,' + (0.12 * (1 - d/110)) + ')';
+                    ctx.lineWidth = 0.5;
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(draw);
+    }
+    draw();
+})();
+
+// ── SCROLL PROGRESS ────────────────────────────────────────
+window.addEventListener('scroll', function() {
+    var bar = document.getElementById('progress-bar');
+    var pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    bar.style.width = pct + '%';
+
+    var nav = document.getElementById('navbar');
+    nav.className = window.scrollY > 60 ? 'solid' : '';
+});
+
+// ── HERO COUNTERS ──────────────────────────────────────────
+function animCounter(id, target, suffix, decimals) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var start = performance.now();
+    var dur = 2000;
+    function update(now) {
+        var p = Math.min((now - start) / dur, 1);
+        var ease = 1 - Math.pow(1 - p, 3);
+        var val = ease * target;
+        el.textContent = decimals ? val.toFixed(decimals) : Math.floor(val).toLocaleString();
+        if (p < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+}
+
+setTimeout(function() {
+    animCounter('ctr1', 3500, '', 0);
+    animCounter('ctr2', 1.9, '', 1);
+    animCounter('ctr3', 17, '', 0);
+    animCounter('ctr4', 8, '', 0);
+}, 400);
+
+// ── SCROLL REVEAL ──────────────────────────────────────────
+var revObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+        if (e.isIntersecting) e.target.classList.add('show');
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(function(el) { revObs.observe(el); });
+
+// ── SDG DATA ───────────────────────────────────────────────
+var sdgs = [
+    { n:1,  name:'No Poverty',      icon:'🏚️', color:'#E5243B',
+      str:'Sustainable mountain livelihoods through ecotourism, NTFP value chains, GI-tagged products, and social protection programs for remote Himalayan communities.',
+      ctx:'Mountain communities among world\'s most vulnerable. Poverty traps linked to geographic isolation, climate-induced crop failures, and restricted market access.' },
+    { n:2,  name:'Zero Hunger',     icon:'🌾', color:'#DDA63A',
+      str:'Climate-smart agriculture, Sikkim organic model, agrobiodiversity conservation, and NTFP-based food systems in mountain contexts.',
+      ctx:'Food insecurity driven by climate-induced agricultural shocks. Traditional agro-ecosystems under threat from warming, drought, and out-migration.' },
+    { n:3,  name:'Good Health',     icon:'💊', color:'#4C9F38',
+      str:'Reduction of household air pollution via clean cookstoves, medicinal plant conservation, WASH programs in remote areas.',
+      ctx:'Black carbon and biomass burning causing respiratory disease. Medicinal plant biodiversity at risk. WASH deficits in isolated communities.' },
+    { n:4,  name:'Education',       icon:'📚', color:'#C5192D',
+      str:'Environmental education, traditional ecological knowledge documentation, and mountain-focused capacity building programs.',
+      ctx:'Indigenous ecological knowledge eroding with cultural change. Mountain-specific environmental literacy critical for conservation outcomes.' },
+    { n:5,  name:'Gender Equality', icon:'⚖️', color:'#FF3A21',
+      str:'Women\'s participation in conservation governance, land rights recognition, and gender-responsive climate adaptation planning.',
+      ctx:'Women bear disproportionate burdens of environmental degradation. Female forest governance groups show significantly better conservation outcomes.' },
+    { n:6,  name:'Clean Water',     icon:'💧', color:'#26BDE2',
+      str:'Watershed management, spring revival (Dhara Vikas), water quality monitoring, and transboundary river governance frameworks.',
+      ctx:'Himalayan rivers supply freshwater to 1.9 billion people. Glacial retreat threatening long-term seasonal water security for Asia.' },
+    { n:7,  name:'Clean Energy',    icon:'⚡', color:'#FCC30B',
+      str:'Micro-hydropower, solar for high-altitude villages, improved cookstoves, and sustainable large hydropower environmental management.',
+      ctx:'500GW hydropower potential in HKH. Severe energy poverty in remote areas. Biomass dependence driving deforestation and black carbon.' },
+    { n:8,  name:'Decent Work',     icon:'💼', color:'#A21942',
+      str:'Mountain ecotourism development, sustainable NTFP harvesting, green value chains, and GI-tagged mountain product certification.',
+      ctx:'High youth out-migration from mountain areas. Seasonal employment vulnerability. Tourism economy fragile under climate change shocks.' },
+    { n:9,  name:'Infrastructure',  icon:'🏗️', color:'#FD6925',
+      str:'Disaster-resilient infrastructure standards, environmental assessment of road projects, and green construction for mountain terrain.',
+      ctx:'Road construction driving habitat loss and landslides. Infrastructure critical for connectivity but ecologically highly damaging.' },
+    { n:11, name:'Sustainable Cities', icon:'🏙️', color:'#FD9D24',
+      str:'Disaster risk reduction, carrying capacity assessment for tourist destinations, cultural heritage conservation, solid waste management.',
+      ctx:'Rapid unplanned urbanisation in mountain valleys. Himalayan towns uniquely vulnerable to earthquakes, landslides, and flash floods.' },
+    { n:12, name:'Responsible Use', icon:'♻️', color:'#BF8B2E',
+      str:'Sustainable tourism practices, waste reduction on trekking routes, and sustainable harvest certification for NTFPs.',
+      ctx:'Tourism waste crisis — Everest generates 50 tonnes/season. Over-harvesting of medicinal plants. Microplastics detected on summit.' },
+    { n:13, name:'Climate Action',  icon:'🌡️', color:'#3F7E44',
+      str:'NAPAs, ecosystem-based adaptation, REDD+ forest carbon, loss and damage mechanisms for mountain climate vulnerability.',
+      ctx:'Himalayas warming 1.5°C faster than global average. Glaciers retreating. Monsoon patterns shifting. GLOF risk rising rapidly.' },
+    { n:14, name:'Life Below Water',icon:'🐟', color:'#0A97D9',
+      str:'Protection of Himalayan rivers and their globally significant endemic freshwater biodiversity from pollution and hydropower.',
+      ctx:'Himalayan rivers host extraordinary endemic freshwater species. Hydropower dams and pollution threatening aquatic biodiversity hotspots.' },
+    { n:15, name:'Life on Land',    icon:'🌿', color:'#56C02B',
+      str:'Protected area management, forest conservation REDD+, ecosystem restoration. SDG Target 15.4 specifically addresses mountain ecosystems.',
+      ctx:'Priority biodiversity hotspot — 2 of 34 global hotspots in HKH. Habitat loss threatening endemic species. Forest carbon critical.' },
+    { n:16, name:'Peace & Justice', icon:'🕊️', color:'#00689D',
+      str:'Strengthening environmental governance, anti-poaching enforcement, and indigenous peoples\' land rights recognition.',
+      ctx:'Wildlife trafficking and illegal logging undermine conservation. Weak governance in transboundary areas. Land rights disputes common.' },
+    { n:17, name:'Partnerships',    icon:'🤝', color:'#19486A',
+      str:'ICIMOD cooperation, Mountain Partnership (FAO), bilateral conservation agreements, and knowledge sharing platforms.',
+      ctx:'Transboundary nature of Himalayan ecosystems necessitates multilateral cooperation. ICIMOD serves as critical regional knowledge hub.' }
+];
+
+// ── BUILD SDG GRID ─────────────────────────────────────────
+var activeSDG = null;
+var grid = document.getElementById('sdgGrid');
+var panel = document.getElementById('sdgPanel');
+
+sdgs.forEach(function(s) {
+    var tile = document.createElement('div');
+    tile.className = 'sdg-tile';
+    tile.style.background = s.color + 'cc';
+    tile.innerHTML = '<div class="sdg-num">' + s.n + '</div><div class="sdg-name">' + s.name + '</div>';
+    tile.addEventListener('click', function() {
+        if (activeSDG === s.n) {
+            panel.className = 'sdg-panel';
+            activeSDG = null;
+            document.querySelectorAll('.sdg-tile').forEach(function(t){ t.classList.remove('active'); });
+            return;
+        }
+        activeSDG = s.n;
+        document.querySelectorAll('.sdg-tile').forEach(function(t){ t.classList.remove('active'); });
+        tile.classList.add('active');
+        panel.className = 'sdg-panel open';
+        panel.innerHTML =
+            '<div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">' +
+            '<div style="width:70px;height:70px;border-radius:16px;background:' + s.color + ';display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;">' + s.icon + '</div>' +
+            '<div style="flex:1;min-width:200px;">' +
+            '<h3 style="font-size:22px;font-weight:700;margin-bottom:6px;">SDG ' + s.n + ': ' + s.name + '</h3>' +
+            '<div style="height:3px;width:50px;background:' + s.color + ';border-radius:2px;margin-bottom:20px;"></div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex-wrap:wrap;">' +
+            '<div>' +
+            '<div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:' + s.color + ';margin-bottom:8px;">Himalayan Conservation Strategies</div>' +
+            '<p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.7;">' + s.str + '</p>' +
+            '</div>' +
+            '<div>' +
+            '<div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:' + s.color + ';margin-bottom:8px;">Regional Context</div>' +
+            '<p style="font-size:13px;color:rgba(255,255,255,0.55);line-height:1.7;">' + s.ctx + '</p>' +
+            '</div>' +
+            '</div></div></div>';
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    grid.appendChild(tile);
+});
+
+// ── CAROUSEL ───────────────────────────────────────────────
+(function() {
+    var track = document.getElementById('cTrack');
+    var dotsEl = document.getElementById('cDots');
+    var slides = track.children.length;
+    var cur = 0;
+    var timer;
+
+    for (var i = 0; i < slides; i++) {
+        var dot = document.createElement('div');
+        dot.className = 'c-dot' + (i === 0 ? ' on' : '');
+        dot.setAttribute('data-i', i);
+        dot.addEventListener('click', function() { go(+this.getAttribute('data-i')); reset(); });
+        dotsEl.appendChild(dot);
+    }
+
+    function go(n) {
+        cur = (n + slides) % slides;
+        track.style.transform = 'translateX(-' + cur * 100 + '%)';
+        document.querySelectorAll('.c-dot').forEach(function(d, i) {
+            d.className = 'c-dot' + (i === cur ? ' on' : '');
+        });
+    }
+
+    function reset() { clearInterval(timer); timer = setInterval(function(){ go(cur+1); }, 5000); }
+
+    document.getElementById('cPrev').addEventListener('click', function(){ go(cur-1); reset(); });
+    document.getElementById('cNext').addEventListener('click', function(){ go(cur+1); reset(); });
+    reset();
+})();
+
+// ── PROGRESS RINGS ─────────────────────────────────────────
+var ringObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+        if (e.isIntersecting) {
+            var fills = e.target.querySelectorAll('.ring-fill');
+            fills.forEach(function(f) {
+                var pct = parseFloat(f.getAttribute('data-pct'));
+                var offset = 307 * (1 - pct / 100);
+                setTimeout(function(){ f.style.strokeDashoffset = offset; }, 200);
+            });
+            ringObs.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.rings-row').forEach(function(r){ ringObs.observe(r); });
+
+// ── TEMPERATURE CHART ──────────────────────────────────────
+(function() {
+    var canvas = document.getElementById('tempChart');
+    if (!canvas) return;
+
+    function draw() {
+        var W = canvas.offsetWidth;
+        var H = 260;
+        canvas.width = W;
+        canvas.height = H;
+        var ctx = canvas.getContext('2d');
+
+        var pad = { t:20, r:20, b:40, l:50 };
+        var cW = W - pad.l - pad.r;
+        var cH = H - pad.t - pad.b;
+
+        var yrs = [1950,1960,1970,1980,1990,2000,2010,2020,2030,2050,2070,2100];
+        var obs  = [0,0.1,0.15,0.3,0.5,0.8,1.1,1.5,null,null,null,null];
+        var r45  = [null,null,null,null,null,null,null,1.5,1.8,2.5,3.0,3.5];
+        var r85  = [null,null,null,null,null,null,null,1.5,2.2,3.8,5.5,7.0];
+        var minY = -0.2, maxY = 8;
+
+        function xS(i) { return pad.l + (i / (yrs.length-1)) * cW; }
+        function yS(v) { return pad.t + cH - ((v-minY)/(maxY-minY)) * cH; }
+
+        // Grid
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.lineWidth = 1;
+        for (var g = 0; g <= 4; g++) {
+            var gy = pad.t + g/4 * cH;
+            ctx.beginPath(); ctx.moveTo(pad.l,gy); ctx.lineTo(pad.l+cW,gy); ctx.stroke();
+        }
+
+        // 1.5°C line
+        var ly = yS(1.5);
+        ctx.setLineDash([4,4]);
+        ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+        ctx.beginPath(); ctx.moveTo(pad.l,ly); ctx.lineTo(pad.l+cW,ly); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(255,255,255,0.3)';
+        ctx.font = '10px sans-serif';
+        ctx.fillText('Paris 1.5°C', pad.l+4, ly-4);
+
+        function line(data, color, dashed) {
+            var pts = [];
+            data.forEach(function(v,i){ if(v !== null) pts.push([xS(i), yS(v)]); });
+            if (!pts.length) return;
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2;
+            ctx.lineJoin = 'round';
+            if (dashed) ctx.setLineDash([6,4]); else ctx.setLineDash([]);
+            pts.forEach(function(p,i){ i===0 ? ctx.moveTo(p[0],p[1]) : ctx.lineTo(p[0],p[1]); });
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        line(r85, '#ff9f43', true);
+        line(r45, '#f7c948', true);
+        line(obs, '#ff6b6b', false);
+
+        // X labels
+        ctx.fillStyle = 'rgba(255,255,255,0.25)';
+        ctx.font = '10px sans-serif';
+        ctx.textAlign = 'center';
+        yrs.forEach(function(y,i){ if(i%2===0) ctx.fillText(y, xS(i), H-10); });
+
+        // Y labels
+        ctx.textAlign = 'right';
+        [0,2,4,6].forEach(function(v){ ctx.fillText('+'+v+'°C', pad.l-6, yS(v)+4); });
+    }
+
+    draw();
+    window.addEventListener('resize', draw);
+})();
+
+// ── BENEFIT BARS ───────────────────────────────────────────
+(function() {
+    var data = [
+        { sdg:1,  lbl:'No Poverty',    pct:85, c:'#E5243B' },
+        { sdg:2,  lbl:'Zero Hunger',   pct:70, c:'#DDA63A' },
+        { sdg:3,  lbl:'Good Health',   pct:65, c:'#4C9F38' },
+        { sdg:6,  lbl:'Clean Water',   pct:90, c:'#26BDE2' },
+        { sdg:7,  lbl:'Clean Energy',  pct:60, c:'#FCC30B' },
+        { sdg:13, lbl:'Climate',       pct:88, c:'#3F7E44' },
+        { sdg:15, lbl:'Life on Land',  pct:95, c:'#56C02B' },
+        { sdg:17, lbl:'Partnerships',  pct:75, c:'#19486A' }
+    ];
+
+    var wrap = document.getElementById('benefitBars');
+    if (!wrap) return;
+
+    data.forEach(function(d) {
+        var row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:16px;margin-bottom:14px;';
+        row.innerHTML =
+            '<div style="font-size:12px;color:rgba(255,255,255,0.5);width:90px;flex-shrink:0;">SDG ' + d.sdg + ' ' + d.lbl + '</div>' +
+            '<div style="flex:1;height:8px;background:rgba(255,255,255,0.05);border-radius:4px;overflow:hidden;">' +
+            '<div class="bbar" style="height:100%;width:0%;background:' + d.c + ';border-radius:4px;transition:width 1.3s cubic-bezier(0.16,1,0.3,1);" data-w="' + d.pct + '%"></div>' +
+            '</div>' +
+            '<div style="font-size:14px;font-weight:700;color:' + d.c + ';width:38px;text-align:right;">' + d.pct + '%</div>';
+        wrap.appendChild(row);
+    });
+
+    var bObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) {
+                e.target.querySelectorAll('.bbar').forEach(function(b) {
+                    b.style.width = b.getAttribute('data-w');
+                });
+                bObs.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.3 });
+    bObs.observe(wrap);
+})();
+
+// ── SMOOTH SCROLL LINKS ────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+        var t = document.querySelector(this.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth' }); }
+    });
+});
+</script>
+
+</body>
+</html>
